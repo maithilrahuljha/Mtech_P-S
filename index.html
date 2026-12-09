@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="EMC5103 Probability and Statistics: source-linked theory, a 50-question interactive quiz, evaluation with reinforcement, and downloadable assignment and quiz PDFs.">
+  <title>EMC5103 · Probability &amp; Statistics Learning Hub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#theory">Skip to theory</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="EMC5103 learning hub home">
+      <span class="brand-mark">P&amp;S</span>
+      <span>EMC5103<small>Probability &amp; Statistics</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#theory">Theory</a>
+      <a href="#quiz">50-question quiz</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#downloads">PDFs</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Theory → Quiz → Evaluation</span>
+        <h1 id="hero-title">Probability &amp; Statistics, <span>straight from your notes.</span></h1>
+      </div>
+      <p class="hero-lead">A deployable EMC5103 revision site built only from the supplied Drive materials. Read the lecture flow first, test yourself with 50 exam-level questions, then use the instant answer key and section-linked reinforcement to close every gap.</p>
+      <div class="hero-stats" aria-label="Site contents">
+        <span class="stat-pill">10 ordered theory sections</span>
+        <span class="stat-pill">50 interactive MCQ / True-False items</span>
+        <span class="stat-pill">Instant score + answer key</span>
+        <span class="stat-pill">2 downloadable PDFs</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#theory">Start with theory</a>
+        <a class="btn secondary" href="#quiz">Go to quiz</a>
+        <a class="btn ghost" href="#downloads">Download PDFs</a>
+      </div>
+      <p class="hero-note">All concepts and questions trace back to F-1–F-5, the topic handouts, Lab 1–12, the 80-question revision pack and Book-1. External images are illustrative only.</p>
+    </div>
+  </section>
+
+  <section id="theory" class="section-block" aria-labelledby="theory-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-index">Part 1 · Read first</div>
+          <h2 id="theory-heading">Structured theory</h2>
+        </div>
+        <p>The order follows the five F-note bundles and the matching topic handouts: probability → random variables → continuous/distribution work → descriptive statistics → multiple variables → moments and limit laws → estimation → intervals → testing.</p>
+      </div>
+
+      <div class="theory-intro">
+        <div class="intro-card">
+          <h3>How the notes become this page</h3>
+          <p>F-1 starts with experiments, sample spaces, axioms and counting. F-2 moves to random variables and CDFs. F-3 handles joint distributions. Updated F-4 develops expectation, variance, covariance and limit laws. Updated F5 turns to samples, estimators and inference. The named handouts and Lab notebooks supply the examples, plots and computations used throughout.</p>
+        </div>
+        <div class="trace-card">
+          <h3>Traceability rule</h3>
+          <p><strong>No outside topics.</strong> Every section below names its source files. Every quiz question carries a source badge and a Theory § link. The two PDFs use the same ten-section map, at one level up in difficulty.</p>
+        </div>
+      </div>
+
+      <nav class="theory-nav" aria-label="Jump to a theory section">
+        <a href="#t1">1 · Foundations</a>
+        <a href="#t2">2 · Bayes</a>
+        <a href="#t3">3 · Random variables</a>
+        <a href="#t4">4 · Continuous distributions</a>
+        <a href="#t5">5 · Descriptive statistics</a>
+        <a href="#t6">6 · Multiple variables</a>
+        <a href="#t7">7 · Moments &amp; limits</a>
+        <a href="#t8">8 · Point estimation</a>
+        <a href="#t9">9 · Intervals</a>
+        <a href="#t10">10 · Testing</a>
+      </nav>
+
+      <div class="theory-list">
+        <article class="theory-section" id="t1">
+          <header>
+            <span class="section-number">01</span>
+            <div><h3>Probability foundations</h3><p class="short">Experiments, sample spaces, events, axioms, approaches and counting</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">F-1.pdf</span><span class="source-chip">Probability Theory Notes.pdf</span><span class="source-chip">Quiz pack · Quiz 1</span></div>
+          <p>A <strong>random experiment</strong> has well-defined possible outcomes but an unpredictable exact result. One outcome is a <strong>sample point</strong>; all sample points form the <strong>sample space S</strong>; an <strong>event</strong> is a subset of S. A single coin-toss outcome is a simple event, while “exactly two heads in three tosses” is a compound event.</p>
+          <p>Probability can be introduced three ways. The <strong>classical</strong> approach uses favourable equally likely outcomes divided by total equally likely outcomes. The <strong>empirical</strong> approach uses relative frequency that stabilises as trials increase. The <strong>axiomatic</strong> approach starts from Kolmogorov's rules and avoids needing equally likely outcomes.</p>
+          <ul class="key-list">
+            <li>Non-negativity: P(A) ≥ 0; normalisation: P(S) = 1.</li>
+            <li>For mutually exclusive events, probabilities add; hence P(A) + P(Aᶜ) = 1.</li>
+            <li>For arbitrary events, P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
+          </ul>
+          <div class="formula-box"><strong>Counting pattern:</strong> probability = <span class="formula">favourable equally likely outcomes / total equally likely outcomes</span>. Bridge hands and letter arrangements in Quiz 1 are applications of this single idea.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/yHBORpjE2EBVs_YS7Xy_rxfxm5PwsuxReO5USgnAs4s/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0cy5saWJyZXRleHRzLm9yZy9AYXBpL2Rla2kvZmlsZXMvODIzNi9kNDRhODBiM2ZhZjYwZWZlMzY4NjY4MDI0ZWQ3N2Y5OGFiMzJiMzhiP3JldmlzaW9uPTE" data-fallback="assets/images/fallback/venn-events.jpg" alt="Venn diagram showing a sample space S and two overlapping events A and B" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>Events are subsets of a sample space; overlap means A ∩ B is non-empty. Image: <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Business_Statistics_(OpenStax)/03:_Probability_Topics/3.05:_Venn_Diagrams" target="_blank" rel="noopener noreferrer">LibreTexts Venn diagrams</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t2">
+          <header>
+            <span class="section-number">02</span>
+            <div><h3>Conditional probability and Bayes</h3><p class="short">Conditioning, total probability, Bayes' rule and independence</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">F-1.pdf</span><span class="source-chip">Probability Theory Notes.pdf</span><span class="source-chip">Quiz pack · Quizzes 2 &amp; 5</span></div>
+          <p>Conditioning shrinks the effective sample space. For P(B) &gt; 0, <span class="formula">P(A | B) = P(A ∩ B) / P(B)</span>. Rearranging gives the product rule P(A ∩ B) = P(A | B)P(B), which is the engine behind tree diagrams and Bayes' theorem.</p>
+          <p>The <strong>law of total probability</strong> splits an event across a partition B₁, …, Bₖ: <span class="formula">P(A) = Σ P(A | Bᵢ)P(Bᵢ)</span>. <strong>Bayes' theorem</strong> then reverses the conditioning: <span class="formula">P(Bᵢ | A) = P(A | Bᵢ)P(Bᵢ) / Σ P(A | Bⱼ)P(Bⱼ)</span>. With equal priors, the common prior cancels and the posterior is proportional to the likelihood.</p>
+          <ul class="key-list">
+            <li>Independence means P(A ∩ B) = P(A)P(B), equivalently P(A | B) = P(A).</li>
+            <li>Mutually exclusive events with positive probability are not independent.</li>
+            <li>If P(A) &gt; P(B) &gt; 0, the shared numerator makes P(A | B) larger than P(B | A).</li>
+          </ul>
+          <div class="formula-box"><strong>Exam move:</strong> use the union formula together with P(A ∩ B) = P(A | B)P(B) when P(B) is unknown. This is the pattern in Quiz 2 Q1 and the harder assignment variation.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/_dtiEjCs9x6PHpnPgilf4C9V2EJbgWTqdqnryX7XFCk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcm9iYWJpbGl0eWFuZHN0YXRzLndvcmRwcmVzcy5jb20vd3AtY29udGVudC91cGxvYWRzLzIwMTcvMDkvYmF5ZXMtdHJlZS1tZWRpY2FsLXRlc3QtdmVyc2lvbi0yYS5qcGc_/dz01ODQmaD0zODg" data-fallback="assets/images/fallback/bayes-tree.jpg" alt="Probability tree for a medical test showing disease status and positive or negative test branches" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>A tree organises prior and conditional branches; Bayes' theorem reverses the direction to find the posterior. Image: <a href="https://probabilityandstats.wordpress.com/2017/09/04/bayes-formula-gives-better-perspective-on-medical-testing/" target="_blank" rel="noopener noreferrer">Probability and Statistics blog</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t3">
+          <header>
+            <span class="section-number">03</span>
+            <div><h3>Random variables and distribution functions</h3><p class="short">PMF, PDF, CDF, transformations and inverse-CDF sampling</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">F-2.pdf</span><span class="source-chip">Random Variable  Distribution Function.pdf</span><span class="source-chip">Random_sample.pdf</span><span class="source-chip">Lab 10</span></div>
+          <p>A <strong>random variable</strong> is a function X: Ω → ℝ that assigns a real number to each outcome. It may be discrete, continuous or mixed. A <strong>PMF</strong> gives p(x) = P(X = x) for a discrete variable; a <strong>PDF</strong> f(x) is a density for a continuous variable, and probabilities come from areas under f.</p>
+          <p>The <strong>CDF</strong> is always F(x) = P(X ≤ x). It is non-decreasing, right-continuous, starts at 0 and ends at 1. Discrete CDFs are step functions with flat stretches; continuous CDFs are smooth where f exists and f(x) = F′(x). A density may be greater than 1, but P(X = x) = 0 for every point of a continuous distribution.</p>
+          <ul class="key-list">
+            <li>P(a &lt; X ≤ b) = F(b) − F(a).</li>
+            <li>Inverse transformation: draw U ~ Uniform(0,1), then solve U = F(X) for X.</li>
+            <li>For a discrete distribution, compare U with cumulative cut-points, as in EMC5103_Lab_10.ipynb.</li>
+          </ul>
+          <div class="formula-box"><strong>Lab link:</strong> for F(x) = 1 − e<sup>−λx</sup>, solving U = F(X) gives <span class="formula">X = −ln(1 − U)/λ</span>, the manual exponential sampler in Lab 9.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/0bRRZztDxcKYW34573fRQPgHDnktjEqLrtqDtnTXZxg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dXN1LmVkdS9tYXRoL3NjaG5laXQvU3RhdHNTdHVmZi9Qcm9iYWNpbGl0eS9waWN0dXJlcy9jb2xvcmRpc3RyaWJ1dGlvbmdyYXBocy5wbmc" data-fallback="assets/images/fallback/pmf-cdf.png" alt="Side-by-side bar chart of a discrete probability mass function and step graph of its cumulative distribution function" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>A PMF gives point probabilities; a CDF accumulates them into a step function. Image: <a href="https://usu.edu/math/schneit/StatsStuff/Probability/probModels4" target="_blank" rel="noopener noreferrer">USU probability models</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t4">
+          <header>
+            <span class="section-number">04</span>
+            <div><h3>Continuous distributions and lab plots</h3><p class="short">Uniform, exponential, normal, numerical integration and empirical CDFs</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Continuous_distribution.pdf</span><span class="source-chip">Plotting_2.pdf</span><span class="source-chip">Lab 5</span><span class="source-chip">Lab 8</span><span class="source-chip">Lab 9</span></div>
+          <p>For a <strong>Uniform(a,b)</strong> variable, the density is constant because every equal-length interval is equally likely. Normalisation gives f(x) = 1/(b−a) on [a,b], with F(x) = (x−a)/(b−a) inside the support, E[X] = (a+b)/2 and Var(X) = (b−a)²/12.</p>
+          <p>Lab 8 uses the <strong>Exponential(λ)</strong> density λe<sup>−λx</sup> and CDF 1 − e<sup>−λx</sup>. Lab 9 integrates x·normal_dist(x) and x²·normal_dist(x) numerically to confirm E[X] = μ and Var(X) = E[X²] − E[X]² = σ². Lab 5 and Plotting_2 build empirical CDFs from sorted sample values; for discrete data the CDF is a step function.</p>
+          <ul class="key-list">
+            <li>Density height is not probability; total area under a PDF is 1.</li>
+            <li>Exponential survival is P(X &gt; x) = e<sup>−λx</sup>, so P(X ≤ x) = 1 − e<sup>−λx</sup>.</li>
+            <li>A P-P plot compares empirical cumulative probabilities with a theoretical CDF.</li>
+          </ul>
+          <div class="formula-box"><strong>From the handout:</strong> with λ = 0.5, F(2) = 1 − e<sup>−1</sup> ≈ 0.632 and P(X &gt; 2) ≈ 0.368. Both values appear in the quiz and assignment PDFs.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/5xodcQLngF3v6ik1jwAgx40rRuZH6iD0pF9s9Y0dWOw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cuaXRsLm5pc3QuZ292L2Rpdjg5OC9oYW5kYm9vay9lZGEvc2VjdGlvbjMvZ2lmL25vcm1wZGYuZ2lm.jpeg" data-fallback="assets/images/fallback/normal-pdf.gif" alt="Bell-shaped standard normal probability density curve" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>The normal density is one of the continuous models used in Lab 9; its mean and variance are confirmed by numerical integration. Image: <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm" target="_blank" rel="noopener noreferrer">NIST/SEMATECH handbook</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t5">
+          <header>
+            <span class="section-number">05</span>
+            <div><h3>Descriptive statistics and visual summaries</h3><p class="short">Mean, median, mode, partitions, box plots, scatter plots and histograms</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Mean_Median_Mode_Partition.pdf</span><span class="source-chip">Plotting_1.pdf</span><span class="source-chip">Lab 2</span><span class="source-chip">Lab 3</span><span class="source-chip">Lab 4</span></div>
+          <p>The labs summarise raw and grouped data. The <strong>mean</strong> of a frequency distribution is Σ(midpoint × frequency)/Σfrequency; the <strong>median</strong> and quartiles locate positions such as N/2, N/4 and 3N/4 in the cumulative-frequency table; the <strong>mode</strong> uses the modal class and its two neighbouring frequencies.</p>
+          <p>Plotting_1 defines the <strong>interquartile range</strong> IQR = Q3 − Q1 and Tukey's 1.5×IQR fences for outliers. Scatter plots show positive or negative association; histograms show frequency distribution; line plots and box plots give different views of the same data. These are descriptive tools, not inferential tests.</p>
+          <ul class="key-list">
+            <li>Grouped quartile: l + h × (position − previous cumulative frequency)/class frequency.</li>
+            <li>Doubling every frequency leaves the grouped mean unchanged.</li>
+            <li>An upward scatter pattern suggests positive association; a downward pattern suggests negative association.</li>
+          </ul>
+          <div class="formula-box"><strong>Worked lab value:</strong> midpoints 5, 15, 25, 35, 45, 55 with frequencies [12,18,27,20,17,6] give 2800/100 = <span class="formula">28.0</span>.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/swRiJq_Rkv3TdW-eVrce7l1x0zzIcg72RFgN4IIWnhI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9ncmFkY29hY2guY29tL29wZW4tZWR1Y2F0aW9uYWwtcmVzb3VyY2VzL2RpYWdyYW1zL2JveC1wbG90LXdpdGgtaW50ZXJxdWFydGlsZS1yYW5nZS1hbmQtb3V0bGllcnMucG5n" data-fallback="assets/images/fallback/box-plot.png" alt="Box plot annotated with quartiles, interquartile range, whiskers and an outlier" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>Box plots encode median, quartiles, IQR fences and possible outliers. Image: <a href="https://gradcoach.com/open-educational-resources/box-plot-example/" target="_blank" rel="noopener noreferrer">Grad Coach box-plot example</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t6">
+          <header>
+            <span class="section-number">06</span>
+            <div><h3>Multiple random variables</h3><p class="short">Joint, marginal and conditional distributions; independence and covariance</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">F-3.pdf</span><span class="source-chip">Multiple Random Variables.pdf</span><span class="source-chip">Quiz pack · Quizzes 3 &amp; 5</span></div>
+          <p>A two-dimensional random variable (X,Y) assigns a pair of real numbers to each outcome. Its <strong>joint distribution</strong> describes simultaneous behaviour: p(x,y) = P(X=x, Y=y) for discrete variables, or a joint density f(x,y) for continuous variables. A joint density must integrate to 1 over its domain.</p>
+          <p>The <strong>marginal</strong> of X removes Y: sum p(x,y) over y, or integrate f(x,y) over y. <strong>Conditional</strong> distributions divide the joint by the appropriate marginal. <strong>Independence</strong> means the joint factorises: p(x,y) = pₓ(x)pᵧ(y) or f(x,y) = fₓ(x)fᵧ(y).</p>
+          <ul class="key-list">
+            <li>Independence implies Cov(X,Y) = 0, but zero covariance does not generally imply independence.</li>
+            <li>Cov(aX + b, cY + d) = ac·Cov(X,Y); additive constants disappear.</li>
+            <li>Check factorisation cell by cell against the product of marginals.</li>
+          </ul>
+          <div class="formula-box"><strong>Normalisation example:</strong> if f(x,y) = c(x+y) on the unit square, then ∫∫(x+y) dx dy = 1, so <span class="formula">c = 1</span>.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/fb6MJaiw7kO-GGCKWK4eKAEN1-Dxl5qMEuUJFxZ-KxE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jaGVz/c211c2V1bS5vcmcv/d3AtY29udGVudC91/cGxvYWRzLzIwMTkv/MTAvc2NhdHRlci1w/bG90LWNvcnJlbGF0/aW9uLXdvcmtzaGVl/dC1sdXh1cnktaW5m/ZXJlbnRpYWwtc3Rh/dGlzdGljcy1vZi1z/Y2F0dGVyLXBsb3Qt/Y29ycmVsYXRpb24t/d29ya3NoZWV0Lmpw/Zw" data-fallback="assets/images/fallback/scatter-correlation.jpg" alt="Scatter plots illustrating positive and negative correlation between two variables" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>Scatter patterns visualise association between two variables; covariance measures only linear co-movement. Image: <a href="https://vereforlife.weebly.com/blog/positive-and-negative-correlation-scatter-plots" target="_blank" rel="noopener noreferrer">Positive and negative correlation examples</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t7">
+          <header>
+            <span class="section-number">07</span>
+            <div><h3>Expectation, moments and limit laws</h3><p class="short">Variance, covariance, MGF, Markov, Chebyshev, WLLN and CLT</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Updated F-4.pdf</span><span class="source-chip">Expectation, Variance and Covariance.pdf</span><span class="source-chip">Probability Theory Notes.pdf · syllabus</span><span class="source-chip">Quiz pack · Quizzes 3 &amp; 5</span></div>
+          <p><strong>Expectation</strong> is the probability-weighted average: Σx·p(x) for discrete X and ∫x·f(x)dx for continuous X. It is linear, so E[aX + b] = aE[X] + b. <strong>Variance</strong> is E[X²] − E[X]²; Var(aX + b) = a²Var(X). The r-th central moment is E[(X − μ)ʳ].</p>
+          <p>The <strong>moment generating function</strong> M(t) = E[e<sup>tX</sup>] produces moments by differentiation at zero: M⁽ⁿ⁾(0) = E[Xⁿ]. The course outline also lists Markov and Chebyshev inequalities, the weak law of large numbers and the central limit theorem.</p>
+          <ul class="key-list">
+            <li>Markov: for X ≥ 0, P(X ≥ a) ≤ E[X]/a.</li>
+            <li>Chebyshev: P(|X − μ| ≥ kσ) ≤ 1/k²; with k = 2 at least 75% lies within 2σ.</li>
+            <li>WLLN: X̄ → μ in probability, proved from Var(X̄) = σ²/n. CLT: for large n, X̄ ≈ N(μ, σ²/n).</li>
+          </ul>
+          <div class="formula-box"><strong>Keep separate:</strong> WLLN is convergence in probability; the strong law is almost-sure convergence. Convergence in distribution is weaker than convergence in probability.</div>
+          <p class="lab-note"><strong>Lab connection:</strong> Labs 6–9 compute binomial, Poisson, uniform, exponential and normal means/variances manually and with SciPy, which is exactly the E[X²] − E[X]² pattern.</p>
+        </article>
+
+        <article class="theory-section" id="t8">
+          <header>
+            <span class="section-number">08</span>
+            <div><h3>Point estimation and estimator quality</h3><p class="short">Random samples, unbiasedness, MVUE, Cramér-Rao, MLE, efficiency and MSE</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Updated F5.pdf</span><span class="source-chip">Probability Theory Notes.pdf · syllabus</span><span class="source-chip">Quiz pack · Quiz 5</span><span class="source-chip">Book-1</span></div>
+          <p>A <strong>random sample</strong> gives observed values x₁, …, xₙ; a <strong>statistic</strong> is any function of the sample, and an <strong>estimator</strong> is a statistic used to guess a parameter θ. The course outline lists estimator properties, unbiasedness, MVUE, the Rao–Cramér inequality and its attainment, MLE and its invariance property, efficiency and mean square error.</p>
+          <p><strong>Unbiasedness</strong> means E[θ̂] = θ. <strong>MSE</strong> combines accuracy and precision: MSE(θ̂) = Var(θ̂) + Bias(θ̂)², so for an unbiased estimator MSE equals variance. The <strong>Cramér-Rao</strong> bound gives Var(θ̂) ≥ 1/(nI(θ)) for unbiased estimators; attaining it makes the estimator efficient. An <strong>MVUE</strong> has smallest variance within the unbiased class, but need not attain the bound.</p>
+          <ul class="key-list">
+            <li>Efficient ⇒ MVUE, but MVUE ⇏ efficient.</li>
+            <li>The MLE invariance property transforms a maximiser along with a one-to-one parameter transformation.</li>
+            <li>More Fisher information lowers the Cramér-Rao variance bound.</li>
+          </ul>
+          <div class="formula-box"><strong>Bias-variance check:</strong> if E[θ̂] = θ + 2/n and Var(θ̂) = 9/n, then MSE = <span class="formula">9/n + 4/n²</span>.</div>
+        </article>
+
+        <article class="theory-section" id="t9">
+          <header>
+            <span class="section-number">09</span>
+            <div><h3>Interval estimation</h3><p class="short">Confidence intervals, coverage probability and sample size</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Interval_Estimation.pdf</span><span class="source-chip">EMC5103_Lab12.ipynb</span><span class="source-chip">Probability Theory Notes.pdf · syllabus</span><span class="source-chip">Quiz pack · Quiz 5</span></div>
+          <p>Instead of one number, a <strong>confidence interval</strong> gives two statistics L(X) and U(X) with P(L ≤ θ ≤ U) = 1 − α. The interval endpoints are random before sampling; the parameter is fixed. Thus a 95% confidence level is the long-run <strong>coverage probability</strong> of the procedure, not a probability attached to one already-computed interval.</p>
+          <p>With known σ, Lab 12 computes <span class="formula">x̄ ± z<sub>α/2</sub>·σ/√n</span>. When σ is unknown and n is small, the t critical value with n−1 degrees of freedom replaces z. The syllabus also lists sample-size determination: because width is proportional to 1/√n, halving the width requires about four times the observations.</p>
+          <ul class="key-list">
+            <li>Margin of error = critical value × standard error.</li>
+            <li>Larger n narrows the interval; higher confidence widens it.</li>
+            <li>For x̄ = 2.6, σ = 0.3, n = 36, z = 1.96, the margin is 0.098 and the interval is (2.502, 2.698).</li>
+          </ul>
+          <div class="formula-box"><strong>Interpretation:</strong> “95% of intervals constructed this way contain the true parameter” is the frequentist statement; avoid saying a fixed interval has 95% probability of containing a fixed parameter.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/-rroKh9GUARHqoOhPmOJv0ONNYIpPAQY389GrevH7uE/rs:fit:0:180:1:0/g:ce/aHR0cHM6Ly9zdGF0cy5saWJyZXRleHRzLm9yZy9AYXBpL2Rla2kvZmlsZXMvNDU2OTkvY2xpcGJvYXJkX2U2Nzk0NDQ2YTRiMzQyOGVjZTI1NDVmZWQwN2RhYjdiMC5wbmc_cmV2aXNpb249MQ" data-fallback="assets/images/fallback/confidence-interval.png" alt="Normal curve with a central 95 percent confidence region shaded between two limits" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>A confidence level is the central coverage area under the sampling distribution. Image: <a href="https://stats.libretexts.org/Courses/Las_Positas_College/Math_40:_Statistics_and_Probability/07:_Confidence_Intervals_and_Sample_Size/7.02:_Confidence_Intervals_for_the_Mean_with_Known_Population_Standard_Deviation" target="_blank" rel="noopener noreferrer">LibreTexts confidence intervals</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="theory-section" id="t10">
+          <header>
+            <span class="section-number">10</span>
+            <div><h3>Hypothesis testing</h3><p class="short">Null/alternative hypotheses, errors, critical regions, p-values, power and Neyman–Pearson</p></div>
+          </header>
+          <div class="source-chips"><span class="source-chip">Testing of Hypothesis.pdf</span><span class="source-chip">Quiz pack · Quizzes 4 &amp; 5</span><span class="source-chip">Book-1</span></div>
+          <p>A statistical hypothesis is a claim about a population distribution or parameter. The <strong>null hypothesis H₀</strong> is tested against an <strong>alternative H₁</strong>; each may be simple or composite. A <strong>test statistic</strong> is computed from the sample and compared with a <strong>critical region</strong> determined by the chosen significance level α.</p>
+          <p>A <strong>Type I error</strong> rejects a true H₀ and has probability α; a <strong>Type II error</strong> fails to reject a false H₀ and has probability β. <strong>Power</strong> is 1 − β. If the statistic is outside the critical region, the correct wording is “fail to reject H₀”, never “H₀ is proved”. The <strong>Neyman–Pearson lemma</strong> gives the most powerful level-α test for simple H₀ versus simple H₁ using a likelihood ratio.</p>
+          <ul class="key-list">
+            <li>Critical-region area under H₀ equals α.</li>
+            <li>A two-tailed test at α = 0.05 puts 0.025 in each tail, e.g. |z| &gt; 1.96.</li>
+            <li>The p-value is a probability computed from the observed statistic; α is fixed before the test.</li>
+          </ul>
+          <div class="formula-box"><strong>Decision language:</strong> statistic in critical region → reject H₀; otherwise → fail to reject H₀. Power = <span class="formula">P(reject H₀ | H₀ false) = 1 − β</span>.</div>
+          <figure class="figure-card">
+            <img src="https://imgs.search.brave.com/ioAY-AZvBqqDwnRcI9cPikHiM1HiG8_UcmZt4VwX9Ds/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aW1nYW5tYXRoLmItY2RuLm5ldC9pbWFnZXMvYmxvZy9oMi1tYXRoLWh5cG90aGVzaXMtdGVzdGluZy1jcml0aWNhbC1yZWdpb24tcC12YWx1ZS9jcml0aWNhbC1yZWdpb24tcC12YWx1ZS5zdmc" data-fallback="assets/images/fallback/p-value-region.png" alt="Normal curves comparing a fixed critical region with an observed p-value tail area" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <figcaption>The critical region is fixed by α; the p-value tail area is computed from the observed statistic. Image: <a href="https://timganmath.edu.sg/blog/h2-math-hypothesis-testing-critical-region-p-value" target="_blank" rel="noopener noreferrer">Tim Gan Math</a>.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="section-block alt" aria-labelledby="quiz-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-index">Part 2 · Then test yourself</div>
+          <h2 id="quiz-heading">50-question interactive quiz</h2>
+        </div>
+        <p>Exam-level MCQ and True/False items, five from each theory section, modelled on the lab notebooks and the supplied quiz/assignment revision pack. Answer all 50, submit once, and get an instant score, full answer key and section-linked reinforcement.</p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-controls">
+          <div class="progress-row">
+            <span class="progress-label">Progress: <span id="answeredCount">0 / 50</span> answered</span>
+            <span class="progress-label">MCQ A–D · True/False T/F</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="quizProgress"></span></div>
+          <div class="quiz-navigator" id="quizNavigator" aria-label="Question navigator"></div>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <div class="question-list" id="questionList"></div>
+          <div class="submit-row">
+            <button type="submit" class="btn primary">Submit &amp; see score</button>
+            <button type="button" class="btn ghost" id="clearQuiz">Clear answers</button>
+            <p class="form-message" id="quizMessage" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+      <noscript><p class="form-message">JavaScript is required for the interactive quiz. The two PDFs below remain downloadable without it.</p></noscript>
+    </div>
+  </section>
+
+  <section id="evaluation" class="section-block evaluation" aria-labelledby="evaluation-heading" hidden>
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-index">Part 3 · Evaluate &amp; reinforce</div>
+          <h2 id="evaluation-heading">Your result</h2>
+        </div>
+        <p>The answer key appears only after submission. Incorrect answers are marked with a short reinforcement cue and a direct link back to the relevant theory section.</p>
+      </div>
+
+      <div class="score-panel" id="scoreCard"></div>
+      <div class="breakdown-grid" id="sectionBreakdown" aria-label="Score by theory section"></div>
+
+      <div class="answer-key-box">
+        <h3>Full answer key</h3>
+        <p class="box-lead">MCQ keys use A–D; True/False keys use T and F.</p>
+        <div class="key-grid" id="answerKey"></div>
+      </div>
+
+      <div class="review-box">
+        <h3>Question-by-question review</h3>
+        <p class="box-lead">Use “Incorrect only” to focus your reinforcement pass.</p>
+        <div class="review-toolbar" role="group" aria-label="Filter review cards">
+          <button type="button" class="filter-btn active" data-filter="all">All questions</button>
+          <button type="button" class="filter-btn" data-filter="wrong">Incorrect only</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+
+      <div class="evaluation-actions">
+        <button type="button" class="btn primary" id="retryQuiz">Retry quiz</button>
+        <a class="btn secondary" href="#theory">Re-read theory</a>
+        <a class="btn ghost" href="#downloads">Get PDF practice</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads" class="section-block alt" aria-labelledby="downloads-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-index">Downloads</div>
+          <h2 id="downloads-heading">Assignment &amp; quiz PDFs</h2>
+        </div>
+        <p>Both papers are one level up in difficulty from the supplied lab/assignment questions: they combine definitions, short computations and interpretation, while staying inside the same ten theory sections.</p>
+      </div>
+      <div class="download-grid">
+        <a class="download-card" href="assets/pdfs/assignment.pdf" download="EMC5103-Assignment-Practice.pdf">
+          <span class="pdf-icon">PDF</span>
+          <span>
+            <h3>Assignment practice</h3>
+            <p>30 exam-level MCQ / True-False questions, three per theory section, with a self-check answer key and reinforcement cues.</p>
+            <span>Download assignment PDF ↓</span>
+          </span>
+        </a>
+        <a class="download-card" href="assets/pdfs/quiz.pdf" download="EMC5103-Quick-Check-Quiz.pdf">
+          <span class="pdf-icon">PDF</span>
+          <span>
+            <h3>Quick-check quiz</h3>
+            <p>20 rapid concept-check questions, two per theory section, with the answer key and short rationale included.</p>
+            <span>Download quiz PDF ↓</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources" class="section-block" aria-labelledby="sources-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-index">Traceability</div>
+          <h2 id="sources-heading">Source materials</h2>
+        </div>
+        <p><a href="https://drive.google.com/drive/folders/1J6QkoBNov8Ks0VbEpSLTwpQHQ4aNyoW2?usp=drive_link" target="_blank" rel="noopener noreferrer">Open the supplied Google Drive folder</a>. All theory and quiz content on this site is derived from these files only.</p>
+      </div>
+
+      <div class="source-panel">
+        <h3>What each group contributed</h3>
+        <p>Lecture notes determine the order and scope. Lab questions and notebooks determine computational style, plots and simulations. The 80-question revision pack and assignment-style questions determine exam difficulty and distractors. Book-1 supports definitions that the handwritten notes state briefly.</p>
+        <div class="source-columns">
+          <div>
+            <h4>Lecture flow</h4>
+            <ul>
+              <li>F-1.pdf, F-2.pdf, F-3.pdf</li>
+              <li>Updated F-4.pdf, Updated F5.pdf</li>
+              <li>Probability Theory Notes.pdf</li>
+              <li>Random Variable  Distribution Function.pdf</li>
+              <li>Multiple Random Variables.pdf</li>
+              <li>Expectation, Variance and Covariance.pdf</li>
+              <li>Testing of Hypothesis.pdf</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Topic handouts &amp; labs</h4>
+            <ul>
+              <li>Continuous_distribution.pdf</li>
+              <li>Interval_Estimation.pdf</li>
+              <li>Mean_Median_Mode_Partition.pdf</li>
+              <li>Plotting_1.pdf, Plotting_2.pdf</li>
+              <li>Random_sample.pdf, Random_sample (1).pdf</li>
+              <li>EMC5103_Lab1–Lab12 notebooks</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Questions &amp; reference</h4>
+            <ul>
+              <li>Probability_Statistics_Quiz_Questions_1.pdf</li>
+              <li>Book-1(Mathematical Statistics by Ramchandran  Tsokos).pdf</li>
+            </ul>
+          </div>
+        </div>
+        <p class="trace-note"><strong>Image note:</strong> the eight concept illustrations were fetched from the internet and verified on 2026-12-09. They are captioned, have descriptive alt text, and have local fallbacks in <span class="formula">assets/images/fallback/</span>. They illustrate ideas; they are not sources for new topics. Full URL/verification details are in <a href="docs/IMAGE-SOURCES.md">docs/IMAGE-SOURCES.md</a>, and the section-by-section file map is in <a href="docs/SOURCE-MAP.md">docs/SOURCE-MAP.md</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>EMC5103 · Probability and Statistics learning hub · static site for GitHub Pages</span>
+    <span>Theory → Quiz → Evaluation · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/questions.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

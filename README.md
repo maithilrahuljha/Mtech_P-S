@@ -1,6 +1,6 @@
 # EMC5103 · Probability and Statistics learning hub
 
-A complete, responsive, static learning website built **only** from the supplied Google Drive course materials. It follows the required order: **structured theory → 50-question interactive quiz → instant evaluation/reinforcement**, with two downloadable PDFs and a working GitHub Pages Actions workflow.
+A complete, responsive, static learning website built **only** from the supplied Google Drive course materials. It follows the required order: **structured theory → 500-question interactive quiz (50 per topic) → instant evaluation/reinforcement**, with three downloadable PDFs and a working GitHub Pages Actions workflow.
 
 ## Repo structure
 
@@ -14,17 +14,19 @@ A complete, responsive, static learning website built **only** from the supplied
 │   │   └── app.js                     # Quiz rendering, scoring, answer key, reinforcement
 │   ├── pdfs/
 │   │   ├── assignment.pdf             # 30 exam-level practice questions + answer key
-│   │   └── quiz.pdf                   # 20 quick-check questions + answer key
+│   │   ├── quiz.pdf                   # 20 quick-check questions + answer key
+│   │   └── topic-bank.pdf             # 500 website questions, 50 per topic, + answer key
 │   └── images/fallback/               # Verified local fallbacks for the 8 external images
 ├── docs/
 │   ├── SOURCE-MAP.md                  # Section-by-section trace to the Drive files
 │   └── IMAGE-SOURCES.md               # Verified external image URLs, captions and alt text
 ├── tools/
 │   ├── content_meta.py                # Theory sections, source list, question constructors
-│   ├── site_questions.py              # 50 interactive quiz questions
+│   ├── topic_fact_bank.py             # 9 source-linked fact cards per topic, expanded into 450 questions
+│   ├── site_questions.py              # 500 interactive quiz questions, 50 per topic
 │   ├── assignment_questions.py        # 30 assignment-PDF questions
 │   ├── quiz_pdf_questions.py          # 20 quiz-PDF questions
-│   ├── build_site_assets.py           # Regenerates questions.js and both PDFs
+│   ├── build_site_assets.py           # Regenerates questions.js and all three PDFs
 │   ├── validate_content.py            # Content/link/workflow validation
 │   └── requirements.txt               # reportlab, used only to regenerate PDFs
 ├── .github/workflows/deploy.yml       # GitHub Pages deployment
@@ -71,4 +73,4 @@ No Jekyll processing is used (`.nojekyll` is present), so `assets/`, `docs/` and
 - Definitions/checks: `Book-1(Mathematical Statistics by Ramchandran  Tsokos).pdf`.
 - Every theory section, website question and PDF question carries a source badge and a Theory §1–§10 link. See `docs/SOURCE-MAP.md`.
 
-The PDFs are intentionally **one level up** in difficulty: they combine definitions with short calculations and interpretation of the exact lab scenarios, but introduce no topics beyond the supplied materials.
+The assignment and quick-check PDFs are intentionally **one level up** in difficulty: they combine definitions with short calculations and interpretation of the exact lab scenarios, but introduce no topics beyond the supplied materials. The `topic-bank.pdf` is the offline copy of all 500 website questions, grouped 50 per topic.

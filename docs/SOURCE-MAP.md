@@ -1,6 +1,6 @@
 # Source map
 
-All theory, the 50 website questions, the 30 assignment-PDF questions and the 20 quiz-PDF questions trace to the supplied Google Drive folder: <https://drive.google.com/drive/folders/1J6QkoBNov8Ks0VbEpSLTwpQHQ4aNyoW2?usp=drive_link>.
+All theory, the 500 website questions (50 per topic), the 30 assignment-PDF questions, the 20 quiz-PDF questions and the 500-question topic-bank PDF trace to the supplied Google Drive folder: <https://drive.google.com/drive/folders/1J6QkoBNov8Ks0VbEpSLTwpQHQ4aNyoW2?usp=drive_link>.
 
 The site follows the note order **F-1 → F-2 → F-3 → Updated F-4 → Updated F5**, with the named topic handouts and Lab notebooks inserted where they supply examples, plots and computations. No concept from outside these files is used. External images are illustrative only.
 
@@ -38,8 +38,9 @@ The site follows the note order **F-1 → F-2 → F-3 → Updated F-4 → Update
 
 | Set | Count | Per section | Types | Difficulty |
 |---|---:|---:|---|---|
-| Website interactive quiz | 50 | 5 | MCQ + True/False | Exam level, modelled on lab and assignment questions |
+| Website interactive quiz | 500 | 50 | MCQ + True/False | Exam level, modelled on lab and assignment questions |
 | Assignment PDF | 30 | 3 | MCQ + True/False | One level up: multi-step and interpretation items |
 | Quick-check quiz PDF | 20 | 2 | MCQ + True/False | One level up: short concept checks with answer key |
+| Topic-bank PDF | 500 | 50 | MCQ + True/False | Offline copy of the full website quiz with answer key |
 
-Every question object in `assets/js/questions.js` contains `section`, `source`, `explain`, `rationale` and `reinforce`. The website shows the full answer key after submission and displays `reinforce` for every wrong answer with a link to `t1`–`t10`.
+Every question object in `assets/js/questions.js` contains `section`, `source`, `explain`, `rationale` and `reinforce`. The website shows the full answer key after submission and displays `reinforce` for every wrong answer with a link to `t1`–`t10`. The additional 450 website questions are generated from `tools/topic_fact_bank.py`: nine source-linked fact cards per topic, each expanded into three MCQ and two True/False items.

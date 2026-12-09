@@ -1,4 +1,4 @@
-/* EMC5103 learning hub — quiz rendering, scoring, answer key and reinforcement. */
+/* EMC5103 learning hub — 500-question quiz, scoring, answer key and reinforcement. */
 (function () {
   "use strict";
 
@@ -14,8 +14,8 @@
   const sections = data.theorySections;
   const questions = data.site;
   const total = questions.length;
-  const STORAGE_KEY = "emc5103-quiz-answers-v1";
-  const state = { answers: new Map(), submitted: false, filter: "all" };
+  const STORAGE_KEY = "emc5103-quiz-answers-v2";
+  const state = { answers: new Map(), submitted: false, filter: "all", topic: "all" };
 
   const $ = (id) => document.getElementById(id);
   const escapeHtml = (value) => String(value)
@@ -32,6 +32,11 @@
 
   function sectionFor(number) {
     return sections.find((s) => s.number === number) || { id: "t1", title: "Theory", number };
+  }
+
+  function visibleQuestions() {
+    if (state.topic === "all") return questions;
+    return questions.filter((q) => String(q.section) === String(state.topic));
   }
 
   function saveAnswers() {
@@ -55,25 +60,19 @@
     });
   }
 
-  function renderNavigator() {
-    const nav = $("quizNavigator");
-    nav.innerHTML = questions.map((q) =>
-      '<button type="button" class="nav-dot" data-target="' + q.id + '" aria-label="Go to question ' + q.id + '">' + q.id + "</button>"
-    ).join("");
-    nav.addEventListener("click", (event) => {
-      const button = event.target.closest(".nav-dot");
-      if (!button) return;
-      document.querySelectorAll(".nav-dot.current").forEach((el) => el.classList.remove("current"));
-      button.classList.add("current");
-      const card = $("q-" + button.dataset.target);
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  }
-
   function renderQuiz() {
-    const list = $("questionList");
-    list.innerHTML = questions.map((q) => {
+    let html = "";
+    let lastSection = null;
+    questions.forEach((q) => {
       const sec = sectionFor(q.section);
+      if (q.section !== lastSection) {
+        html += '<div class="quiz-topic-heading" data-section="' + q.section + '">' +
+          '<span>Topic ' + q.section + '</span>' +
+          '<strong>' + escapeHtml(sec.title) + '</strong>' +
+          '<small>50 questions</small>' +
+        '</div>';
+        lastSection = q.section;
+      }
       const options = q.options.map((option, index) =>
         '<label class="option-label">' +
           '<input type="radio" name="q-' + q.id + '" value="' + index + '" aria-label="Question ' + q.id + ' option ' + optionLetter(q, index) + '">' +
@@ -81,7 +80,7 @@
           "<span>" + escapeHtml(option) + "</span>" +
         "</label>"
       ).join("");
-      return '<article class="question-card" id="q-' + q.id + '" data-qid="' + q.id + '">' +
+      html += '<article class="question-card" id="q-' + q.id + '" data-qid="' + q.id + '" data-section="' + q.section + '">' +
         '<div class="question-meta">' +
           '<span class="q-number">Q' + q.id + "</span>" +
           '<span class="q-type">' + (q.type === "tf" ? "True / False" : "MCQ") + "</span>" +
@@ -90,9 +89,10 @@
         '<p class="question-prompt">' + escapeHtml(q.prompt) + "</p>" +
         '<div class="options" role="radiogroup" aria-label="Answers for question ' + q.id + '">' + options + "</div>" +
       "</article>";
-    }).join("");
+    });
+    $("questionList").innerHTML = html;
 
-    list.querySelectorAll('input[type="radio"]').forEach((input) => {
+    $("questionList").querySelectorAll('input[type="radio"]').forEach((input) => {
       input.addEventListener("change", (event) => {
         const qid = Number(event.target.name.replace("q-", ""));
         state.answers.set(qid, Number(event.target.value));
@@ -103,6 +103,43 @@
         message.className = "form-message";
       });
     });
+  }
+
+  function renderNavigator() {
+    const visible = visibleQuestions();
+    $("quizNavigator").innerHTML = visible.map((q) =>
+      '<button type="button" class="nav-dot" data-target="' + q.id + '" aria-label="Go to question ' + q.id + '">' + q.id + "</button>"
+    ).join("");
+  }
+
+  function setupTopicFilter() {
+    const select = $("topicFilter");
+    sections.forEach((sec) => {
+      const option = document.createElement("option");
+      option.value = String(sec.number);
+      option.textContent = "§" + sec.number + " · " + sec.title + " · 50 questions";
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () {
+      state.topic = select.value;
+      applyTopicFilter();
+    });
+  }
+
+  function applyTopicFilter() {
+    const topic = state.topic;
+    document.querySelectorAll(".question-card").forEach((card) => {
+      card.hidden = topic !== "all" && card.dataset.section !== topic;
+    });
+    document.querySelectorAll(".quiz-topic-heading").forEach((heading) => {
+      heading.hidden = topic !== "all" && heading.dataset.section !== topic;
+    });
+    const visible = visibleQuestions();
+    $("topicViewLabel").textContent = topic === "all"
+      ? "All 10 topics · " + total + " questions"
+      : "§" + topic + " · " + sectionFor(Number(topic)).title + " · " + visible.length + " questions";
+    renderNavigator();
+    updateProgress();
   }
 
   function updateProgress() {
@@ -144,7 +181,7 @@
         '<div class="score-badges">' +
           '<span class="score-badge good">' + result.score + " correct</span>" +
           '<span class="score-badge ' + (wrong ? "warn" : "good") + '">' + wrong + " incorrect</span>" +
-          '<span class="score-badge">10 theory sections</span>' +
+          '<span class="score-badge">10 topics × 50 questions</span>' +
           '<span class="score-badge">Exam-level mix</span>' +
         "</div>" +
       "</div>";
@@ -272,20 +309,35 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderQuiz();
+    setupTopicFilter();
     renderNavigator();
     restoreAnswers();
-    updateProgress();
+    applyTopicFilter();
     setupImageFallbacks();
     setupScrollEffects();
+
+    $("quizNavigator").addEventListener("click", (event) => {
+      const button = event.target.closest(".nav-dot");
+      if (!button) return;
+      document.querySelectorAll(".nav-dot.current").forEach((el) => el.classList.remove("current"));
+      button.classList.add("current");
+      const card = $("q-" + button.dataset.target);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
 
     $("quizForm").addEventListener("submit", function (event) {
       event.preventDefault();
       if (state.answers.size < total) {
         const first = questions.find((q) => !state.answers.has(q.id));
         const message = $("quizMessage");
-        message.textContent = "Please answer all 50 questions. First unanswered: Q" + (first ? first.id : "?") + ".";
+        message.textContent = "Please answer all " + total + " questions. First unanswered: Q" + (first ? first.id : "?") + ".";
         message.className = "form-message";
         if (first) {
+          if (state.topic !== "all" && String(first.section) !== String(state.topic)) {
+            state.topic = String(first.section);
+            $("topicFilter").value = state.topic;
+            applyTopicFilter();
+          }
           const card = $("q-" + first.id);
           card.classList.remove("unanswered-flash");
           void card.offsetWidth;

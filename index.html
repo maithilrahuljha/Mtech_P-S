@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f766e">
-  <meta name="description" content="EMC5103 Probability and Statistics: source-linked theory, a 50-question interactive quiz, evaluation with reinforcement, and downloadable assignment and quiz PDFs.">
+  <meta name="description" content="EMC5103 Probability and Statistics: source-linked theory, a 500-question interactive quiz (50 per topic), evaluation with reinforcement, and three downloadable PDFs.">
   <title>EMC5103 · Probability &amp; Statistics Learning Hub</title>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -19,7 +19,7 @@
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#theory">Theory</a>
-      <a href="#quiz">50-question quiz</a>
+      <a href="#quiz">500-question quiz</a>
       <a href="#evaluation">Evaluation</a>
       <a href="#downloads">PDFs</a>
       <a href="#sources">Sources</a>
@@ -35,12 +35,12 @@
         <span class="eyebrow">Theory → Quiz → Evaluation</span>
         <h1 id="hero-title">Probability &amp; Statistics, <span>straight from your notes.</span></h1>
       </div>
-      <p class="hero-lead">A deployable EMC5103 revision site built only from the supplied Drive materials. Read the lecture flow first, test yourself with 50 exam-level questions, then use the instant answer key and section-linked reinforcement to close every gap.</p>
+      <p class="hero-lead">A deployable EMC5103 revision site built only from the supplied Drive materials. Read the lecture flow first, test yourself with 500 exam-level questions (50 per topic), then use the instant answer key and section-linked reinforcement to close every gap.</p>
       <div class="hero-stats" aria-label="Site contents">
         <span class="stat-pill">10 ordered theory sections</span>
-        <span class="stat-pill">50 interactive MCQ / True-False items</span>
+        <span class="stat-pill">500 interactive MCQ / True-False items · 50 per topic</span>
         <span class="stat-pill">Instant score + answer key</span>
-        <span class="stat-pill">2 downloadable PDFs</span>
+        <span class="stat-pill">3 downloadable PDFs</span>
       </div>
       <div class="hero-actions">
         <a class="btn primary" href="#theory">Start with theory</a>
@@ -68,7 +68,7 @@
         </div>
         <div class="trace-card">
           <h3>Traceability rule</h3>
-          <p><strong>No outside topics.</strong> Every section below names its source files. Every quiz question carries a source badge and a Theory § link. The two PDFs use the same ten-section map, at one level up in difficulty.</p>
+          <p><strong>No outside topics.</strong> Every section below names its source files. Every quiz question carries a source badge and a Theory § link. All three PDFs use the same ten-section map; the assignment and quick-check papers are one level up in difficulty, and the topic bank is the full 500-question offline quiz.</p>
         </div>
       </div>
 
@@ -287,16 +287,23 @@
       <div class="section-heading">
         <div>
           <div class="section-index">Part 2 · Then test yourself</div>
-          <h2 id="quiz-heading">50-question interactive quiz</h2>
+          <h2 id="quiz-heading">500-question interactive quiz</h2>
         </div>
-        <p>Exam-level MCQ and True/False items, five from each theory section, modelled on the lab notebooks and the supplied quiz/assignment revision pack. Answer all 50, submit once, and get an instant score, full answer key and section-linked reinforcement.</p>
+        <p>Exam-level MCQ and True/False items, 50 from each theory section, modelled on the lab notebooks and the supplied quiz/assignment revision pack. Use the topic filter to practise one 50-question topic at a time, or answer all 500, submit once, and get an instant score, full answer key and section-linked reinforcement.</p>
       </div>
 
       <div class="quiz-shell">
         <div class="quiz-controls">
           <div class="progress-row">
-            <span class="progress-label">Progress: <span id="answeredCount">0 / 50</span> answered</span>
+            <span class="progress-label">Progress: <span id="answeredCount">0 / 500</span> answered</span>
             <span class="progress-label">MCQ A–D · True/False T/F</span>
+          </div>
+          <div class="topic-filter-row">
+            <label for="topicFilter">Show topic</label>
+            <select id="topicFilter" aria-label="Filter quiz questions by topic">
+              <option value="all">All topics · 500 questions</option>
+            </select>
+            <span class="topic-view-label" id="topicViewLabel">All 10 topics · 500 questions</span>
           </div>
           <div class="progress-track" aria-hidden="true"><span id="quizProgress"></span></div>
           <div class="quiz-navigator" id="quizNavigator" aria-label="Question navigator"></div>
@@ -311,7 +318,7 @@
           </div>
         </form>
       </div>
-      <noscript><p class="form-message">JavaScript is required for the interactive quiz. The two PDFs below remain downloadable without it.</p></noscript>
+      <noscript><p class="form-message">JavaScript is required for the interactive quiz. The three PDFs below remain downloadable without it.</p></noscript>
     </div>
   </section>
 
@@ -359,7 +366,7 @@
           <div class="section-index">Downloads</div>
           <h2 id="downloads-heading">Assignment &amp; quiz PDFs</h2>
         </div>
-        <p>Both papers are one level up in difficulty from the supplied lab/assignment questions: they combine definitions, short computations and interpretation, while staying inside the same ten theory sections.</p>
+        <p>The assignment and quick-check papers are one level up in difficulty from the supplied lab/assignment questions: they combine definitions, short computations and interpretation, while staying inside the same ten theory sections. The topic bank is the complete 500-question offline version of the interactive quiz.</p>
       </div>
       <div class="download-grid">
         <a class="download-card" href="assets/pdfs/assignment.pdf" download="EMC5103-Assignment-Practice.pdf">
@@ -376,6 +383,14 @@
             <h3>Quick-check quiz</h3>
             <p>20 rapid concept-check questions, two per theory section, with the answer key and short rationale included.</p>
             <span>Download quiz PDF ↓</span>
+          </span>
+        </a>
+        <a class="download-card" href="assets/pdfs/topic-bank.pdf" download="EMC5103-Topic-Question-Bank.pdf">
+          <span class="pdf-icon">PDF</span>
+          <span>
+            <h3>500-question topic bank</h3>
+            <p>Offline copy of the full interactive quiz: 50 questions from each of the 10 theory sections, with a complete answer key and reinforcement cues.</p>
+            <span>Download topic bank PDF ↓</span>
           </span>
         </a>
       </div>

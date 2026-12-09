@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build questions.js and both downloadable PDFs from the shared question bank.
+"""Build questions.js and three downloadable PDFs from the shared question bank.
 
 Run from the repository root:
     python3 tools/build_site_assets.py
@@ -41,7 +41,7 @@ def payload():
 
 def write_questions_js():
     data = payload()
-    expected = {"site": 50, "assignment": 30, "quizPdf": 20}
+    expected = {"site": 500, "assignment": 30, "quizPdf": 20}
     for key, count in expected.items():
         if len(data[key]) != count:
             raise RuntimeError(f"{key} must contain {count} questions, found {len(data[key])}")
@@ -219,6 +219,13 @@ def main():
         "20 quick-check MCQ / True-False questions · 2 per theory section · answer key included",
         data["quizPdf"],
         "Level: one step above the supplied materials, but kept short for rapid revision. Each item requires a concept check rather than recall alone. All content is drawn only from F-1–F-5, the topic handouts, Lab 1–12, the 80-question revision pack and Book-1.",
+    )
+    make_pdf(
+        PDF_DIR / "topic-bank.pdf",
+        "Topic-wise question bank · Probability and Statistics",
+        "500 website questions · 50 per theory section · full answer key and reinforcement cues included",
+        data["site"],
+        "Offline copy of the complete interactive quiz. Every topic contains exactly 50 exam-level MCQ / True-False questions. Each item names its supplied source and theory section; the answer key gives a short reinforcement cue. All content is drawn only from F-1–F-5, the topic handouts, Lab 1–12, the 80-question revision pack and Book-1.",
     )
 
 

@@ -1,7 +1,8 @@
-"""Fifty interactive website questions: five per theory section."""
+"""Five hundred interactive website questions: fifty per theory section."""
 from content_meta import mcq, tf
+from topic_fact_bank import build_expanded_questions
 
-SITE_QUESTIONS = [
+BASE_SITE_QUESTIONS = [
     mcq(1, 1, "F-1 · Probability Theory Notes · Quiz 1",
         "A packet is recorded as late (L) or on time (O) on three consecutive days. Which statement correctly identifies a sample point, an event and the sample space?",
         ["A sample point is “exactly two late days”; an event is LLO; the sample space is {L, O}.",
@@ -344,3 +345,29 @@ SITE_QUESTIONS = [
         "For a two-sided alternative the critical region lies in both tails, e.g. |z| > 1.96 for a standard normal test.",
         "Two-tailed tests put α/2 in each tail."),
 ]
+
+
+EXPANDED_SITE_QUESTIONS = build_expanded_questions()
+_COMBINED = []
+for _q in BASE_SITE_QUESTIONS:
+    _q["_base"] = True
+    _COMBINED.append(_q)
+for _q in EXPANDED_SITE_QUESTIONS:
+    _q["_base"] = False
+    _COMBINED.append(_q)
+
+# Keep the original five hand-written questions first inside each topic, then append
+# the 45 generated questions for that same topic. Re-number the final bank 1–500.
+_COMBINED.sort(key=lambda q: (q["section"], not q["_base"], q["id"]))
+SITE_QUESTIONS = []
+for _new_id, _q in enumerate(_COMBINED, 1):
+    _q["id"] = _new_id
+    _q.pop("_base", None)
+    SITE_QUESTIONS.append(_q)
+
+if len(SITE_QUESTIONS) != 500:
+    raise RuntimeError("Website question bank must contain 500 questions")
+for _section in range(1, 11):
+    _count = sum(q["section"] == _section for q in SITE_QUESTIONS)
+    if _count != 50:
+        raise RuntimeError(f"Section {_section} must contain 50 questions, found {_count}")

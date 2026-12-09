@@ -36,7 +36,7 @@ def load_data():
 
 
 def validate_questions(data):
-    expected = {"site": (50, 5), "assignment": (30, 3), "quizPdf": (20, 2)}
+    expected = {"site": (500, 50), "assignment": (30, 3), "quizPdf": (20, 2)}
     required = {"id", "type", "section", "source", "prompt", "options", "answer", "explain", "tip", "rationale", "reinforce"}
     for key, (count, per_section) in expected.items():
         items = data.get(key, [])
@@ -77,7 +77,9 @@ def validate_html():
     check('<section id="quiz"' in html, "quiz section is present")
     check('<section id="evaluation"' in html and 'hidden' in html.split('<section id="evaluation"')[1].split('>')[0], "evaluation section exists and is hidden until submission")
     check(html.index('id="theory"') < html.index('id="quiz"') < html.index('id="evaluation"'), "required order is theory → quiz → evaluation")
-    check('assets/pdfs/assignment.pdf' in html and 'assets/pdfs/quiz.pdf' in html, "both PDF download links are present")
+    check('assets/pdfs/assignment.pdf' in html and 'assets/pdfs/quiz.pdf' in html and 'assets/pdfs/topic-bank.pdf' in html, "all three PDF download links are present")
+    check('id="topicFilter"' in html, "topic filter control is present")
+    check('500' in html, "page advertises the 500-question bank")
     check('assets/js/questions.js' in html and 'assets/js/app.js' in html, "both script tags are present")
     for number in range(1, 11):
         check(f'id="t{number}"' in html, f"theory section t{number} exists")
@@ -96,7 +98,7 @@ def validate_html():
 def validate_assets():
     for name in ["assets/css/styles.css", "assets/js/app.js", "assets/js/questions.js", ".github/workflows/deploy.yml", ".nojekyll", "README.md", "docs/SOURCE-MAP.md", "docs/IMAGE-SOURCES.md"]:
         check((ROOT / name).exists(), f"{name} exists")
-    for name in ["assets/pdfs/assignment.pdf", "assets/pdfs/quiz.pdf"]:
+    for name in ["assets/pdfs/assignment.pdf", "assets/pdfs/quiz.pdf", "assets/pdfs/topic-bank.pdf"]:
         path = ROOT / name
         check(path.exists() and path.stat().st_size > 1000, f"{name} exists and is non-trivial")
         if path.exists():
@@ -110,7 +112,7 @@ def validate_assets():
     app = ROOT / "assets/js/app.js"
     if app.exists():
         js = app.read_text(encoding="utf-8")
-        for token in ["showEvaluation", "renderAnswerKey", "reinforce", "localStorage", "data-fallback"]:
+        for token in ["showEvaluation", "renderAnswerKey", "reinforce", "localStorage", "data-fallback", "topicFilter"]:
             check(token in js, f"app.js implements {token}")
 
 
@@ -125,7 +127,7 @@ def main():
         for error in errors:
             print(" - " + error, file=sys.stderr)
         return 1
-    print("OK: site structure, 100 questions, PDFs, images and deployment workflow are complete.")
+    print("OK: site structure, 550 questions across three sets, PDFs, images and deployment workflow are complete.")
     return 0
 
 
